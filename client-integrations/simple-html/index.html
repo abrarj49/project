@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Verification - Licensing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 License Verification System</h1>
+            <p class="subtitle">Verify your license status instantly</p>
+        </header>
+
+        <main>
+            <!-- Verification Form -->
+            <section class="form-section">
+                <h2>Verify Your License</h2>
+                <form id="verifyForm" class="license-form">
+                    <div class="form-group">
+                        <label for="domainName">Domain Name *</label>
+                        <input 
+                            type="text" 
+                            id="domainName" 
+                            name="domainName" 
+                            placeholder="e.g., example.com"
+                            required
+                        >
+                        <small>The domain where your license is deployed</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="licenseKey">License Key *</label>
+                        <input 
+                            type="text" 
+                            id="licenseKey" 
+                            name="licenseKey" 
+                            placeholder="e.g., 956463bd-8f92-4acb-a299-4f759a3c3f77"
+                            required
+                        >
+                        <small>Your unique 36-character license key</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apiUrl">API Server URL</label>
+                        <input 
+                            type="url" 
+                            id="apiUrl" 
+                            name="apiUrl" 
+                            placeholder="http://localhost:5000"
+                            value="http://localhost:5000"
+                        >
+                        <small>Leave blank to use default</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>Verify License</span>
+                        <span class="spinner" id="spinner" style="display: none;">⏳</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <h2>Verification Result</h2>
+                
+                <div id="successResult" class="result-card success" style="display: none;">
+                    <div class="result-icon">✅</div>
+                    <h3>License is Valid</h3>
+                    <p id="successMessage"></p>
+                    <div class="result-details">
+                        <div class="detail">
+                            <span class="label">Domain:</span>
+                            <span class="value" id="resultDomain"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Status:</span>
+                            <span class="value badge badge-success" id="resultStatus"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorResult" class="result-card error" style="display: none;">
+                    <div class="result-icon">❌</div>
+                    <h3>License Verification Failed</h3>
+                    <p id="errorMessage"></p>
+                    <div class="error-details">
+                        <p><strong>Possible reasons:</strong></p>
+                        <ul>
+                            <li>License key is invalid or expired</li>
+                            <li>Domain name doesn't match the registered domain</li>
+                            <li>License has been suspended</li>
+                            <li>API server is unreachable</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    Verify Another License
+                </button>
+            </section>
+
+            <!-- Cache Info Section -->
+            <section class="info-section">
+                <h2>ℹ️ How It Works</h2>
+                <div class="info-box">
+                    <h3>License Verification Process:</h3>
+                    <ol>
+                        <li>Enter your domain name and license key</li>
+                        <li>Click "Verify License" to check with the server</li>
+                        <li>Results are cached for <strong>30 minutes</strong></li>
+                        <li>Subsequent verifications use cached data (faster)</li>
+                    </ol>
+                </div>
+
+                <div class="info-box">
+                    <h3>Cache Information:</h3>
+                    <div class="cache-stats">
+                        <div class="stat">
+                            <span class="stat-label">Cached Licenses:</span>
+                            <span class="stat-value" id="cacheCount">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Cache Size:</span>
+                            <span class="stat-value" id="cacheSize">0 bytes</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-small" onclick="clearCache()">
+                        Clear Cache
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Centralized Software Licensing System. All rights reserved.</p>
+            <p><a href="#" onclick="showConfig()">Settings</a> | <a href="#" onclick="showHelp()">Help</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

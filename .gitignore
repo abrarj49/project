@@ -1,0 +1,255 @@
+# ============================================================================
+# ENVIRONMENT & CONFIGURATION
+# ============================================================================
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Configuration files
+config.local.js
+settings.local.json
+
+
+# ============================================================================
+# NODE.JS / NPM
+# ============================================================================
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# npm cache
+.npm
+npm-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Node modules lock files (keep package.json)
+/backend/node_modules/
+/admin-dashboard/node_modules/
+
+
+# ============================================================================
+# BUILD & DIST DIRECTORIES
+# ============================================================================
+
+# Build outputs
+dist/
+build/
+out/
+*.min.js
+*.min.css
+
+# React/Vite build
+/admin-dashboard/dist/
+.vite/
+
+
+# ============================================================================
+# DATABASE & DATA
+# ============================================================================
+
+# SQLite databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# MongoDB local
+/backend/data/
+
+# Backup files
+*.backup
+*.bak
+
+
+# ============================================================================
+# LOG FILES
+# ============================================================================
+
+logs/
+*.log
+*.log.*
+error.log
+combined.log
+.log
+
+# System logs
+*.slog
+
+
+# ============================================================================
+# IDE & EDITOR
+# ============================================================================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+.history/
+
+# WebStorm / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+.gradle/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# VS
+.vs/
+
+# Vim
+.vim/
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+
+# ============================================================================
+# OS SPECIFIC
+# ============================================================================
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+.Trash-*
+
+
+# ============================================================================
+# TESTING
+# ============================================================================
+
+# Coverage reports
+coverage/
+.nyc_output/
+*.lcov
+
+# Test outputs
+test-results/
+junit.xml
+
+
+# ============================================================================
+# TEMPORARY FILES
+# ============================================================================
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Lock files during build
+.build-lock
+.deploy-lock
+
+
+# ============================================================================
+# PRIVATE / SENSITIVE
+# ============================================================================
+
+# API keys and secrets
+.secrets/
+secrets.json
+private-key.pem
+certificate.pem
+
+# Database backups with data
+*.sql
+
+# User-specific files
+.user
+
+
+# ============================================================================
+# CACHE FILES
+# ============================================================================
+
+# Various cache folders
+.cache/
+.eslintcache
+.stylelintcache
+
+# Webpack cache
+.webpack/
+
+
+# ============================================================================
+# DEPENDENCY & PACKAGE MANAGERS
+# ============================================================================
+
+# Composer (PHP)
+/vendor/
+composer.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+env/
+ENV/
+
+
+# ============================================================================
+# DOCUMENTATION & BUILD ARTIFACTS
+# ============================================================================
+
+# Generated documentation
+/docs/generated/
+
+# Build artifacts
+*.tar.gz
+*.zip
+
+
+# ============================================================================
+# CUSTOM PROJECT SPECIFIC
+# ============================================================================
+
+# Admin dashboard development
+/admin-dashboard/.env.local
+/admin-dashboard/.env.*.local
+
+# Backend development
+/backend/.env.development
+/backend/.env.test
+
+# Uploaded files (if applicable)
+/uploads/
+/public/uploads/
+
+# Cache directories
+/cache/
+
+# Session files
+/sessions/
+session-*.json
